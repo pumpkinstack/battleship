@@ -14,4 +14,10 @@ describe("gameboard", () => {
     const ship = new Ship(4);
     expect(() => board.placeShipAt(ship, [0, 8], "horizontal")).toThrow();
   });
+  test("ships overlapping", () => {
+    const board = new Gameboard();
+    const ship = new Ship(4);
+    board.placeShipAt(ship, [1, 3], "horizontal");
+    expect(() => board.placeShipAt(ship, [1, 3], "horizontal")).toThrow();
+  });
 });

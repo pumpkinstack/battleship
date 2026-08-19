@@ -22,6 +22,13 @@ export class Gameboard {
       throw "Ship is out of bounds";
 
     for (let i = 0; i < ship.length; i++) {
+      const currentRow = direction === "vertical" ? row + i : row;
+      const currentCol = direction === "horizontal" ? col + i : col;
+
+      if (this.hasShipAt([currentRow, currentCol])) throw "ships overlap";
+    }
+
+    for (let i = 0; i < ship.length; i++) {
       switch (direction) {
         case "vertical":
           this.grid[row + i][col] = ship;
