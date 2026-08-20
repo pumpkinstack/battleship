@@ -20,4 +20,18 @@ describe("gameboard", () => {
     board.placeShipAt(ship, [1, 3], "horizontal");
     expect(() => board.placeShipAt(ship, [1, 3], "horizontal")).toThrow();
   });
+  test("ship receives a hit", () => {
+    const board = new Gameboard();
+    const ship = new Ship(4);
+    board.placeShipAt(ship, [1, 3], "horizontal");
+    board.receiveAttack([1, 3]);
+    expect(ship.hits).toBe(1);
+  });
+  test("ship misses the hit", () => {
+    const board = new Gameboard();
+    const ship = new Ship(4);
+    board.placeShipAt(ship, [1, 3], "horizontal");
+    board.receiveAttack([4, 5]);
+    expect(board.missedAttacks).toContainEqual([4, 5]);
+  });
 });

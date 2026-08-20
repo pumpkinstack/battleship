@@ -3,6 +3,7 @@ export class Gameboard {
     this.grid = Array.from({ length: 10 }, () =>
       Array.from({ length: 10 }, () => null),
     );
+    this.missedAttacks = [];
   }
 
   hasShipAt([row, col]) {
@@ -38,5 +39,12 @@ export class Gameboard {
           break;
       }
     }
+  }
+  receiveAttack([row, col]) {
+    const ship = this.grid[row][col];
+
+    this.hasShipAt([row, col])
+      ? ship.hit()
+      : this.missedAttacks.push([row, col]);
   }
 }
