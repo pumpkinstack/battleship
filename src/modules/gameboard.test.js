@@ -34,4 +34,21 @@ describe("gameboard", () => {
     board.receiveAttack([4, 5]);
     expect(board.missedAttacks).toContainEqual([4, 5]);
   });
+  test("not all ships have sunk", () => {
+    const board = new Gameboard();
+    const ship = new Ship(4);
+    board.placeShipAt(ship, [1, 3], "horizontal");
+    expect(board.allShipsSunk()).toBe(false);
+  });
+
+  test("all ships has sunk", () => {
+    const board = new Gameboard();
+    const ship = new Ship(4);
+    board.placeShipAt(ship, [1, 3], "horizontal");
+    board.receiveAttack([1, 3]);
+    board.receiveAttack([1, 4]);
+    board.receiveAttack([1, 5]);
+    board.receiveAttack([1, 6]);
+    expect(board.allShipsSunk()).toBe(true);
+  });
 });

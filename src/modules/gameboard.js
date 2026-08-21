@@ -47,4 +47,11 @@ export class Gameboard {
       ? ship.hit()
       : this.missedAttacks.push([row, col]);
   }
+
+  allShipsSunk() {
+    return this.grid
+      .flat()
+      .filter((cell) => cell !== null)
+      .every((ship) => ship.isSunk());
+  }
 }
