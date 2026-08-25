@@ -43,9 +43,13 @@ export class Gameboard {
   receiveAttack([row, col]) {
     const ship = this.grid[row][col];
 
-    this.hasShipAt([row, col])
-      ? ship.hit()
-      : this.missedAttacks.push([row, col]);
+    if (this.hasShipAt([row, col])) {
+      ship.hit();
+      return "hit";
+    }
+
+    this.missedAttacks.push([row, col]);
+    return "miss";
   }
 
   allShipsSunk() {
