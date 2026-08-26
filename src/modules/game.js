@@ -12,4 +12,21 @@ export class Game {
     this.currentTurn = this.currentTurn === "human" ? "computer" : "human";
     return result;
   }
+  isOver() {
+    return (
+      this.human.board.allShipsSunk() || this.computer.board.allShipsSunk()
+    );
+  }
+
+  getWinner() {
+    if (this.human.board.allShipsSunk()) {
+      return "computer wins";
+    }
+
+    if (this.computer.board.allShipsSunk()) {
+      return "player wins";
+    }
+
+    return null;
+  }
 }

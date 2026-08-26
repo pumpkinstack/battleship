@@ -53,9 +53,7 @@ export class Gameboard {
   }
 
   allShipsSunk() {
-    return this.grid
-      .flat()
-      .filter((cell) => cell !== null)
-      .every((ship) => ship.isSunk());
+    const ships = this.grid.flat().filter((cell) => cell != null);
+    return ships.length > 0 && ships.every((ship) => ship.isSunk());
   }
 }
